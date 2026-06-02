@@ -1,0 +1,56 @@
+[package]
+name = "gmail-calendar-agent"
+version = "0.1.0"
+edition = "2021"
+description = "An AI agent that reads Gmail emails, extracts scheduled events, and creates Google Calendar reminders"
+authors = ["Rohan"]
+
+[dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# HTTP client
+reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Google OAuth2
+yup-oauth2 = "11"
+hyper-util = "0.1"
+
+# Date/time handling
+chrono = { version = "0.4", features = ["serde"] }
+
+# Environment and configuration
+dotenvy = "0.15"
+config = "0.14"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json", "chrono"] }
+
+# Error handling
+anyhow = "1"
+thiserror = "2"
+
+# Base64 decoding (Gmail message bodies)
+base64 = "0.22"
+
+# HTML to text (for parsing email HTML)
+html2text = "0.12"
+
+# Scheduling
+tokio-cron-scheduler = "0.13"
+
+# Web framework (dashboard API)
+axum = "0.8"
+tower-http = { version = "0.6", features = ["cors"] }
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+[dev-dependencies]
+tokio-test = "0.4"
+mockito = "1"

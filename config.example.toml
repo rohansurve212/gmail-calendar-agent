@@ -1,0 +1,62 @@
+# ============================================================================
+# Gmail Calendar Agent — Configuration
+# ============================================================================
+# Copy this file to `config.toml` and fill in your values.
+# Environment variables override file values using the prefix AGENT__
+# (e.g., AGENT__ANTHROPIC__API_KEY="sk-ant-...")
+
+# ── Google API Settings ─────────────────────────────────────────────────────
+[google]
+# Path to the OAuth2 client secret JSON file.
+# Download from: Google Cloud Console → APIs & Services → Credentials
+#   → Create OAuth Client ID → Desktop Application → Download JSON
+client_secret_path = "client_secret.json"
+
+# Where to cache the OAuth2 token (auto-created after first auth).
+token_cache_path = "token_cache.json"
+
+# Gmail labels to monitor for emails containing events.
+# Use "INBOX" for all inbox mail, or specific labels like "Events", "Meetings".
+watch_labels = ["INBOX"]
+
+# Max emails to process per polling cycle.
+max_emails_per_cycle = 20
+
+# Google Calendar ID to create events in.
+# Use "primary" for your default calendar, or a specific calendar ID.
+calendar_id = "primary"
+
+# ── Anthropic API Settings ──────────────────────────────────────────────────
+[anthropic]
+# Your Anthropic API key. Prefer setting via environment variable:
+#   export AGENT__ANTHROPIC__API_KEY="sk-ant-..."
+api_key = "sk-ant-***"
+
+# Model to use for event extraction.
+model = "claude-sonnet-4-20250514"
+
+# Max tokens for extraction responses.
+max_tokens = 2048
+
+# ── Agent Behavior ──────────────────────────────────────────────────────────
+[agent]
+# How often to check for new emails (in seconds). Default: 300 (5 minutes).
+poll_interval_secs = 300
+
+# Reminder alarms in minutes before the event. Multiple values create
+# multiple reminders (e.g., 30 min and 10 min before).
+default_reminder_minutes = [30, 10]
+
+# Mark emails as read after processing?
+mark_as_read = false
+
+# Gmail label to apply to processed emails (helps avoid reprocessing).
+# Set to null to disable.
+processed_label = "AgentProcessed"
+
+# Run once and exit (useful for cron jobs). Set to false for continuous polling.
+run_once = false
+
+# Dry run mode — extracts events and logs them but does NOT create
+# calendar entries. Great for testing.
+dry_run = false
